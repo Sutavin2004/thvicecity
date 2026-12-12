@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TikTok auth callback</title>
+<style>
+body{margin:0;background:#120a24;color:#f3eaff;font:16px -apple-system,system-ui,sans-serif;padding:24px}
+h1{font-size:18px} textarea{width:100%;box-sizing:border-box;min-height:70px;border-radius:10px;border:0;padding:10px;font-size:14px;background:#2a1a4a;color:#f3eaff}
+button{margin-top:10px;padding:10px 16px;border-radius:10px;border:0;background:#ff2e97;color:#fff;font-weight:600}
+</style></head><body>
+<h1>TikTok authorized. Copy this code:</h1>
+<textarea id="code" readonly></textarea>
+<button onclick="cp()">Copy code</button>
+<p id="err" style="color:#ff8fd0"></p>
+<script>
+const p = new URLSearchParams(location.search);
+const code = p.get('code');
+const err = p.get('error_description') || p.get('error');
+document.getElementById('code').value = code || '';
+if (!code) document.getElementById('err').textContent = err || 'No code found in URL.';
+function cp(){const t=document.getElementById('code');t.select();document.execCommand('copy');}
+</script>
+</body></html>
